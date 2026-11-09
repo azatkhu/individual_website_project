@@ -1,5 +1,5 @@
-from get_selected_columns import get_selected_columns
-from get_html_table import get_html_table
+from app.get_selected_columns import get_selected_columns
+from app.get_html_table import get_html_table
 
 
 def check_error_return_html_table(df, list_cols):

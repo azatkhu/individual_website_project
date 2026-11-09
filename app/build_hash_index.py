@@ -1,4 +1,4 @@
-from structures.hash_table import MyHashMap
+from app.structures.hash_table import MyHashMap
 
 
 def build_hash_index(values):
