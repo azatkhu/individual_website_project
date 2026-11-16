@@ -130,6 +130,16 @@ class MyHashMap:
 
         return False
 
+    def get_keys(self):
+        
+        keys = []
+
+        for bucket in self.buckets:
+            for key, value in bucket:
+                keys.append(key)
+
+        return keys
+
     def __len__(self) -> int:
         """Возвращает размер структуры, то есть количество пар ключ-значение."""
         

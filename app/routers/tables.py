@@ -11,7 +11,7 @@ from app.get_dataframe import get_dataframe
 from app.columns_count_validation import check_error_return_html_table
 from app.check_id import check_id
 from app.templates import templates 
-from app.build import sorted_df, binary_search
+from app.binary_search import sorted_df, binary_search
 
 
 router = APIRouter()
@@ -97,6 +97,7 @@ def search(request: Request, transaction_id: str = None):
 
     row = None
     error = None
+    #list_od_ids = None
 
     if transaction_id is not None:
 
@@ -106,7 +107,9 @@ def search(request: Request, transaction_id: str = None):
         if error is None:
             row_id = hash_index.get(transaction_id)
             row = df.iloc[row_id].to_dict()
-            
+    
+    list_of_ids = hash_index.get_keys()[:1000]
+
     return templates.TemplateResponse(
         request = request,
         name = "search.html",
@@ -114,6 +117,7 @@ def search(request: Request, transaction_id: str = None):
             "selected_transaction_id": transaction_id,
             "selected_row": row,
             "error": error,
+            "ids": list_of_ids,
         }
     )
 
@@ -124,6 +128,7 @@ def customer_income(request: Request, customer_income_user_input: int | float = 
     
     if isinstance(user, RedirectResponse):
         return user 
+        
     table_html = None 
         
     if customer_income_user_input is not None:

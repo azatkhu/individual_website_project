@@ -11,9 +11,28 @@
     <p style = "color: red;"> {{error}} </p>
 {% endif %}
 
+<label>
+    Быстрый поиск id:
+</label>
+<input type = "text" id = "searchBox" placeholder = "Начните вводить id">
+
+<br> <br>
+
 <form action = "http://127.0.0.1:8000/search_by_id" method = "get">
 
-    <input type = "text" name = "transaction_id" value = {{ selected_transaction_id or '' }}> 
+    <label> Выберите id </label>
+    <select name = "transaction_id" id = "idSelect">
+        <option value = ""> Выберите id </option>
+
+        {% for id in ids %}
+            <option value = "{{ id }}" {% if id == selected_transaction_id %} selected {% endif %}>
+                {{id}}
+            </option>
+        {% endfor %}
+
+    </select>
+
+    <!-- <input type = "text" name = "transaction_id" value = "{{ selected_transaction_id or '' }}">  -->
     <input type = "submit" value = "Отправить">
     
 </form>
@@ -41,5 +60,7 @@
     </table>
 
 {% endif %}
+
+<script src = "/static/js/app.js"> </script>
 
 <a href = "http://127.0.0.1:8000/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
