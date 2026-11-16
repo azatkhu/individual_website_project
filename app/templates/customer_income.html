@@ -1,0 +1,21 @@
+<head>
+
+    <title> Поиск </title>
+    <link href = "/static/style.css" rel = "stylesheet">
+     
+</head>
+
+<h1> ПОИСК CUSTOMER INCOME </h1>
+
+<form action = "http://127.0.0.1:8000/customer_income" method = "get">
+
+    <input type = "text" name = "customer_income_user_input" value = {{ selected_customer_income or '' }}>  
+    <input type = "submit" value = "Отправить">
+    
+</form>
+
+{% if table is not none %}
+
+    <a href = "http://127.0.0.1:8000/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
+    {{table | safe}}
+{% endif %}

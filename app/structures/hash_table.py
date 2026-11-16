@@ -42,10 +42,10 @@ class MyHashMap:
         self.buckets = [[] for _ in range(self.capacity)]
 
         for bucket in old_buckets:
-          for key, value in bucket:
+            for key, value in bucket:
 
-            index = self._index(key)
-            self.buckets[index].append((key, value))
+                index = self._index(key)
+                self.buckets[index].append((key, value))
 
     def put(self, key: int | str = None, value: int | str = 0) -> None:
         """Добавление ключа и значения.
@@ -59,14 +59,14 @@ class MyHashMap:
         bucket = self.buckets[index]
 
         for i in range(len(bucket)):
-          if key == bucket[i][0]:
-            bucket[i] = (key, value)
+            if key == bucket[i][0]:
+                bucket[i] = (key, value)
 
-            return
+                return
 
         if (self.size + 1) / self.capacity > self.MAX_LOAD_FACTOR:
-          self._resize()
-          index = self._index(key)
+            self._resize()
+            index = self._index(key)
 
         self.buckets[index].append((key, value))
         self.size += 1
@@ -85,9 +85,9 @@ class MyHashMap:
         bucket = self.buckets[index]
 
         for prev_key, prev_value in bucket:
-          if prev_key == key:
+            if prev_key == key:
 
-            return prev_value
+                return prev_value
 
         return None
 
@@ -102,8 +102,8 @@ class MyHashMap:
         bucket = self.buckets[index]
 
         for prev_key, prev_value in bucket:
-          if prev_key == key:
-            return True
+            if prev_key == key:
+                return True
 
         return False
 
@@ -122,11 +122,11 @@ class MyHashMap:
         bucket = self.buckets[index]
 
         for i in range(len(bucket)):
-          if key == bucket[i][0]:
-            bucket.pop(i)
-            self.size -= 1
+            if key == bucket[i][0]:
+                bucket.pop(i)
+                self.size -= 1
 
-            return True
+                return True
 
         return False
 

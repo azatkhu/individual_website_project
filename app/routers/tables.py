@@ -11,6 +11,7 @@ from app.get_dataframe import get_dataframe
 from app.columns_count_validation import check_error_return_html_table
 from app.check_id import check_id
 from app.templates import templates 
+from app.build import sorted_df, binary_search
 
 
 router = APIRouter()
@@ -116,3 +117,25 @@ def search(request: Request, transaction_id: str = None):
         }
     )
 
+@router.get("/customer_income", response_class=HTMLResponse)
+def customer_income(request: Request, customer_income_user_input: int | float = None):
+    
+    user = require_user(request)
+    
+    if isinstance(user, RedirectResponse):
+        return user 
+    table_html = None 
+        
+    if customer_income_user_input is not None:
+        left_index = binary_search(customer_income_user_input)
+        result_df = sorted_df.iloc[left_index:]
+        table_html = result_df.head(50).to_html(index = False)
+    
+    return templates.TemplateResponse(
+        request = request,
+        name = "customer_income.html",
+        context = {
+            "table": table_html,
+        }
+    )
+    

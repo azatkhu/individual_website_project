@@ -32,6 +32,14 @@ input[type="text"] {
     width: 300px;
 }
 
+input[type="password"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 300px;
+}
+
 input[type="submit"], button {
     padding: 10px 20px;
     font-size: 16px;
@@ -99,4 +107,18 @@ a {
 a:hover {
     color: #007bff;
     text-decoration: underline;
+}
+
+.poker {
+    /* align-items:center; */
+    color: blue;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.poker2 {
+    /* align-items: center; */
+    color: blue;
+    display: flex;
 }
