@@ -4,7 +4,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app.templates import templates
-from app.auth import check_credentials, login_user, logout_user
+from app.core.auth import check_credentials, login_user, logout_user
 
 
 router = APIRouter()

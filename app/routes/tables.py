@@ -5,13 +5,11 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from typing import List
 
-from app.auth import check_credentials, login_user, get_current_user, logout_user
-from app.build_hash_index import build_hash_index
-from app.get_dataframe import get_dataframe
-from app.columns_count_validation import check_error_return_html_table
-from app.check_id import check_id
+from app.core.auth import check_credentials, login_user, get_current_user, logout_user
+from app.services.search import build_hash_index, check_id, sorted_df, binary_search
+from app.services.dataframe import get_dataframe
+from app.services.table import check_error_return_html_table
 from app.templates import templates 
-from app.binary_search import sorted_df, binary_search
 
 
 router = APIRouter()
@@ -102,7 +100,7 @@ def search(request: Request, transaction_id: str = None):
     if transaction_id is not None:
 
         transaction_id = transaction_id.strip()
-        error = check_id(transaction_id, keys)  
+        error = check_id(transaction_id, hash_index)  
 
         if error is None:
             row_id = hash_index.get(transaction_id)
