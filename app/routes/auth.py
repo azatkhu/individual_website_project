@@ -1,10 +1,12 @@
-from fastapi import FastAPI, Request, APIRouter
-from fastapi.params import Form
+from fastapi import Request, APIRouter 
+from fastapi.params import Form, Depends
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
 
 from app.templates import templates
 from app.core.auth import check_credentials, login_user, logout_user
+from app.database import get_db
 
 
 router = APIRouter()
@@ -19,21 +21,27 @@ def st_login(request: Request, error: str = None):
     )
 
 @router.post("/api/login")
-def login(request: Request, username: str = Form(), password: str = Form()):
+def login(
+    request: Request, 
+    username: str = Form(), 
+    password: str = Form(), 
+    db: Session = Depends(get_db),
+):
 
-    if not check_credentials(username, password):
+    user = check_credentials(db, username, password)
+    if user is None:
         
         return RedirectResponse(url = "/login?error=wrong", status_code = 302)
         
     response = RedirectResponse(url = "/homepage", status_code = 302)
-    login_user(response, username)
+    login_user(db, response, user)
 
     return response 
 
 @router.post("/api/logout", response_class = RedirectResponse)
-def logout(request: Request):
+def logout(request: Request, db: Session = Depends(get_db)):
     
     response = RedirectResponse(url = "/login", status_code = 302)
-    logout_user(request, response)
+    logout_user(db, request, response)
 
     return response 
