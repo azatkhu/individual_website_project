@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Доступ запрещён{% endblock %}
+
+{% block content %}
+<h1>403 - Недостаточно прав</h1>
+
+<p style = "color:red;">
+    Вам недоступен данный раздел
+    {% if needed_role %}
+        Требуется: {{ needed_role }} или выше, обратитесь к администратору
+    {% endif %}
+</p>
+
+<br>
+<a href = "/homepage">На главную страницу</a>
+{% endblock %}

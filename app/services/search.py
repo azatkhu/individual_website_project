@@ -1,20 +1,15 @@
-from app.services.dataframe import get_dataframe
 from app.structures.hash_table import MyHashMap
 
 
-df = get_dataframe()
-sorted_df = df.dropna(subset = ["customer_income"]).sort_values("customer_income")
-sorted_customer_income = sorted_df["customer_income"].tolist()
-
-def binary_search(target):
+def binary_search(sorted_incomes: list[float], target: float) -> int:
     
     left = 0
-    right = len(sorted_customer_income)
+    right = len(sorted_incomes)
     
     while left < right:
         middle = (left + right) // 2
         
-        if target > sorted_customer_income[middle]:
+        if target > sorted_incomes[middle]:
             left = middle + 1
         else:
             right = middle
@@ -23,7 +18,7 @@ def binary_search(target):
     
     return answer
 
-def build_hash_index(values):
+def build_hash_index(values: list[str]) -> MyHashMap:
     
     index = MyHashMap()
 
@@ -32,7 +27,7 @@ def build_hash_index(values):
 
     return index
 
-def check_id(transaction_id, hash_index):
+def check_id(transaction_id: str | None, hash_index: MyHashMap) -> str | None:
     
     if not transaction_id or transaction_id.strip() == "":
             

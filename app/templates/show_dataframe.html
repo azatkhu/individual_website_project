@@ -1,23 +1,20 @@
-<head>
+{% extends "base.html" %}
 
-    <title> Выбрать столбцы </title>
-    <link href = "/static/style.css" rel = "stylesheet">
-     
-</head>
+{% block title %}Выбрать столбцы{% endblock %}
 
+{% block content %}
 <h1> СТОЛБЦЫ ДАТАФРЕЙМА </h1>
 
-<a href = "http://127.0.0.1:8000/homepage"> На главную страницу </a>
+<a href = "/homepage"> На главную страницу </a><br><br>
 
-<form action = "http://127.0.0.1:8000/table" method = "get">
+<form action = "/table" method = "get">
     {% for col in columns %}
 
-    <input type = "checkbox" name = "cols" value = "{{col}}">
-    {{col}}
-    <br> 
+        <input type = "checkbox" name = "cols" value = "{{col}}"> {{col}} <br> 
     
     {% endfor %}
     <br>
     
     <button type = "submit">ПОКАЗАТЬ</button>
 </form>
+{% endblock %}

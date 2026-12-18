@@ -11,11 +11,6 @@ from app.database import get_db
 from app.models.sessions import Sessions
 from app.models.users import Users
 
-# USERS = {
-#     "admin": hashlib.sha256("12345".encode()).hexdigest(),
-# }
-
-# SESSIONS = {}
 
 def hash_password(password: str):
 
@@ -34,7 +29,7 @@ def login_user(db: Sessions, response: Response, user: Users):
 
     session_id = secrets.token_hex(16) 
     
-    db.add(Sessions(sessions_id=session_id, user_id=user.id))
+    db.add(Sessions(session_id=session_id, user_id=user.id))
     db.commit()
 
     response.set_cookie("session_id", session_id)
@@ -60,7 +55,7 @@ def logout_user(db: Session, request: Request, response: Response):
     session_id = request.cookies.get("session_id")
 
     if session_id is not None:
-        session = db.scalar(select(Sessions).where(Session.session_id == session_id))
+        session = db.scalar(select(Sessions).where(Sessions.session_id == session_id))
         if session:
             db.delete(session)
             db.commit()

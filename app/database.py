@@ -1,11 +1,7 @@
-# from pathlib import Path
-
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from app.core.config import settings 
 
-# BASE_DIR = Path(__file__).resolve().parent.parent
-# DB_PATH = BASE_DIR / "new.db"
 
 engine = create_engine(
     settings.DATABASE_URL,

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Поиск по сумме чека{% endblock %}
+
+{% block content %}
+<h1>ПОИСК ПО СУММЕ ЧЕКА (TOTAL AMOUNT)</h1>
+
+<form action="/total_amount" method="get">
+    <input type="text" name="min_amount" placeholder="Введите минимальную сумму" value="{{ selected_amount or '' }}">
+    <input type="submit" value="Отправить">
+</form>
+
+{% if rows is not none %}
+    <a href="/homepage">НА ГЛАВНУЮ СТРАНИЦУ</a><br><br>
+
+    {% if rows %}
+        <table class="table">
+            <thead>
+                <tr>
+                    {% for col in columns %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        {% for col in columns %}
+                            <td>{{ row[col] }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Чеки с такой суммой не найдены</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

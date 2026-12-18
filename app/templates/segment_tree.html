@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %} Анализ прибыли при помощи построения дерева отрезков {% endblock %}
+
+{% block content %}
+<h1>Дерево отрезков для чистой прибыли </h1>
+
+<p>Всего транзакций в дереве: {{ total_transactions_count }}, где индексы от 0 до {{ total_transactions_count - 1 }}</p>
+
+{% if error %}
+    <p style = "color: red;">{{ error }}</p>
+{% endif %}
+
+<form action = "/segment_tree" method = "get">
+    <label>Начальный индекс l: <input type="number" name = "left" value = "{{ left }}"></label><br><br>
+    <label>Конечный индекс r: <input type="number" name="right" value="{{ right }}"></label><br><br>
+    <button type="submit">Посчитать прибыль</button>
+</form>
+
+{% if total_profit_in_range is not none %}
+    <h2>Суммарная прибыль на отрезке [{{ left }};{{ right }}]: <span style="color: green;">{{ total_profit_in_range }}</span></h2>
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+        <canvas id="profit-chart"></canvas>
+    </div>
+
+    <form action = "/segment_tree/update" method="post">
+        <h3>Изменение чека, но только для графика (в бд не меняется)</h3>
+        <input type="hidden" name="left" value="{{ left }}">
+        <input type="hidden" name="right" value="{{ right }}">
+        <label>Индекс чека: <input type="number" name="pos" value="{{ left }}"></label><br><br>
+        <label>Новая прибыль: <input type="number" step="0.01" name="new_profit" value="0"></label><br><br>
+        <button type="submit">Обновить и пересчитать</button>
+    </form>
+{% endif %}
+
+<br>
+<a href="/homepage">На главную страницу</a>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_data.labels %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById("profit-chart"), {
+        type: "line",
+        data: {
+            labels: {{ chart_data.labels | tojson }},
+            datasets: [{
+                label: "Прибыль по чекам gross_profit",
+                data: {{ chart_data["values"] | tojson }},
+                borderColor: "#B6452C"
+            }]
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

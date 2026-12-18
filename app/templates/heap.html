@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Топ-K чеков{% endblock %}
+
+{% block content %}
+<h1>Поиск Топ-K чеков</h1>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+<form action="/top_k_heap" method="get">
+    <label>Критерий отбора:
+        <select name="metric">
+            {% for key, label in metrics.items() %}
+                <option value="{{ key }}" {% if key == selected_metric %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label><br><br>
+
+    <label>Количество записей (K, от 1 до 50):
+        <input type="number" name="k" value="{{ k }}" min="1" max="50">
+    </label><br><br>
+
+    <button type="submit">Найти Топ-{{ k }}</button>
+</form>
+
+{% if top_records %}
+    <h2>Топ-{{ k }} транзакций по показателю {{ metrics[selected_metric] }}</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Место</th>
+                <th>ID чека</th>
+                <th>Дата</th>
+                <th>Товар</th>
+                <th>Кол-во</th>
+                <th>Сумма чека</th>
+                <th>Прибыль</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in top_records %}
+                <tr>
+                    <td><strong>#{{ loop.index }}</strong></td>
+                    <td>{{ row["transaction_id"] }}</td>
+                    <td>{{ row["transaction_date"] }}</td>
+                    <td>{{ row["product_name"] }}</td>
+                    <td>{{ row["quantity"] }}</td>
+                    <td>{{ row["total_amount"] }}</td>
+                    <td>{{ row["gross_profit"] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); margin-top: 20px;">
+        <canvas id="heap-chart"></canvas>
+    </div>
+{% endif %}
+
+<br>
+<a href="/homepage">На главную страницу</a>
+{% endblock %}
+
+{% block scripts %}
+{% if chart_data["labels"] %}
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    new Chart(document.getElementById("heap-chart"), {
+        type: "bar",
+        data: {
+            labels: {{ chart_data["labels"] | tojson }},
+            datasets: [{
+                label: "{{ metrics[selected_metric] }}",
+                data: {{ chart_data["values"] | tojson }},
+                backgroundColor: "#523634"
+            }]
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

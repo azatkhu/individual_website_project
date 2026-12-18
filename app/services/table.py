@@ -1,28 +1,23 @@
-import pandas as pd
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+from app.models.sales_overview import SalesOverview
 
-
-def check_error_return_html_table(df, list_cols):
-    tuple_df_error = get_selected_columns(df = df, list_cols=list_cols)
-
-    if tuple_df_error[1] is not None:
-        return tuple_df_error
-
-    return (get_html_table(tuple_df_error[0]), None)
-
-def get_html_table(df: pd.DataFrame):
-
-    table_df = df.to_html(index = False, classes="table")
-
-    return table_df
     
-def get_selected_columns(df: pd.DataFrame, list_cols: list[str] = []):
+def get_selected_columns_data(
+    db: Session, 
+    list_cols: list[str]
+) -> tuple[list[str], list[dict], str | None]:
+
+    if not list_cols:
+        return [], [], "Выберите хотя бы 1 столбец"
 
     if len(list_cols) > 20:
-        error = "Выбери до 20 столбцов включительно"
-        new_df_with_ten_rows_cols = None
+        return [], [], "Выберите до 20 столбцов включительно"
 
-    else:
-        new_df_with_ten_rows_cols = df[list_cols].iloc[:10]
-        error = None
+    valid_cols = [col for col in list_cols if hasattr(SalesOverview, col)]
+    selected_attrs = [getattr(SalesOverview, col) for col in valid_cols]
 
-    return (new_df_with_ten_rows_cols, error)
+    stmt = select(*selected_attrs).limit(10)
+    rows = [dict(r) for r in db.execute(stmt).mappings().all()]
+
+    return valid_cols, rows, None 

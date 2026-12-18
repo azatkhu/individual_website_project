@@ -1,10 +1,8 @@
-<head>
+{% extends "base.html" %}
 
-    <title> Поиск </title>
-    <link href = "/static/style.css" rel = "stylesheet">
-     
-</head>
+{% block title %}Поиск по ID{% endblock %}
 
+{% block content %}
 <h1> ПОИСК ПО ИНДЕКСУ </h1>
 
 {% if error is not none %}
@@ -18,7 +16,7 @@
 
 <br> <br>
 
-<form action = "http://127.0.0.1:8000/search_by_id" method = "get">
+<form action = "/search_by_id" method = "get">
 
     <label> Выберите id </label>
     <select name = "transaction_id" id = "idSelect">
@@ -26,7 +24,7 @@
 
         {% for id in ids %}
             <option value = "{{ id }}" {% if id == selected_transaction_id %} selected {% endif %}>
-                {{id}}
+                {{ id }}
             </option>
         {% endfor %}
 
@@ -39,7 +37,7 @@
 
 {% if selected_row is not none %}
 
-    <a href = "http://127.0.0.1:8000/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
+    <a href = "/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
 
     <table border = 1>
 
@@ -61,6 +59,10 @@
 
 {% endif %}
 
-<script src = "/static/js/app.js"> </script>
+<br> 
+<a href = "/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
+{% endblock %}
 
-<a href = "http://127.0.0.1:8000/homepage"> НА ГЛАВНУЮ СТРАНИЦУ </a>
+{% block scripts %}
+<script src = "/static/js/app.js"> </script>
+{% endblock %}

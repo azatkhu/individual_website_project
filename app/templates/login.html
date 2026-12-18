@@ -1,12 +1,8 @@
-<head>
+{% extends "base.html" %}
 
-    <title> Аутентификация </title>
-    <link href = "/static/style.css" rel = "stylesheet">
-
-</head>
-
-<body> 
-
+{% block title %}Аутентификация{% endblock %}
+    
+{% block content %}
 <h1>Аутентификация</h1>
 
 {% if error %}
@@ -21,4 +17,4 @@
 
 </form>
 
-</body>
+{% endblock %}
